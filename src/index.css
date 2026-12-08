@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased font-sans;
+  }
+}
+
+/* Custom scrollbars for clean light mode */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Pulse animation for active study mode */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+[data-app-theme='paper'] {
+  background-color: #f7f3e8;
+}
+
+[data-app-theme='paper'] .bg-slate-50 {
+  background-color: #f5f0e2;
+}
+
+[data-app-theme='paper'] .bg-white {
+  background-color: #fffdf7;
+}
+
+[data-app-theme='soft-indigo'] {
+  background-color: #f1f3ff;
+}
+
+[data-app-theme='soft-indigo'] .bg-slate-50 {
+  background-color: #eef0ff;
+}
+
+[data-app-theme='soft-indigo'] .bg-white {
+  background-color: #fbfbff;
+}
